@@ -28,6 +28,14 @@
     if (g('pf-bg') === 'off') d.dataset.bg = 'off';
     var sc = g('sidebar-collapsed');   /* tablets and small laptops start with the slim sidebar */
     if (sc === '1' || (sc === null && innerWidth > 900 && innerWidth <= 1180)) d.classList.add('side-collapsed');
+  } catch (e) {}
+  /* 3-second intro: once per visit, skipped when the visitor prefers reduced motion */
+  try {
+    var d2 = document.documentElement, seen = sessionStorage.getItem('pf-intro') === '1';
+    if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      d2.classList.add('intro-on');
+      setTimeout(function () { d2.classList.remove('intro-on'); }, 6000);   /* failsafe */
+    }
   } catch (e) {} })();
 </script>
 <style>
@@ -526,12 +534,74 @@
     .lead { grid-template-columns: 48px minmax(0, 1fr); gap: 14px; padding: 18px; }
     .lead-logo { width: 48px; height: 48px; }
   }
+  /* ─── INTRO (3 s, engineering-drawing style) ─── */
+  .intro { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; cursor: pointer; }
+  html.intro-on .intro { display: grid; }
+  html.intro-on, html.intro-on body { overflow: hidden; }
+  .intro-bg { position: absolute; inset: 0; background: var(--bg); transition: opacity .6s var(--ease); }
+  .intro-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+  .intro-stage { position: relative; width: 220px; height: 220px; }
+  .intro-draw { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity .3s; }
+  .intro .cl { fill: none; stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 14 4 2 4; transform-box: fill-box; transform-origin: center; }
+  .intro .cl-h { animation: clX .6s var(--ease) both; }
+  .intro .cl-v { animation: clY .6s var(--ease) .1s both; }
+  .intro .ring {
+    fill: none; stroke: var(--acc-hi); stroke-width: 1.5; stroke-linecap: round;
+    stroke-dasharray: 478; stroke-dashoffset: 478;
+    transform: rotate(-90deg); transform-origin: 110px 110px;
+    animation: ringDraw 1.1s cubic-bezier(.65,0,.35,1) .3s forwards;
+  }
+  .intro .tick { stroke: var(--acc-hi); stroke-width: 1.5; stroke-linecap: round; opacity: 0; animation: fadeIn .3s ease 1.35s forwards; }
+  .intro-mono {
+    position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px;
+    border-radius: 50%; display: grid; place-items: center;
+    background: var(--acc); color: var(--on-acc); font: 600 30px/1 var(--serif); letter-spacing: .02em;
+    animation: monoIn .6s var(--ease) .9s both;
+  }
+  .intro-text { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition: opacity .3s; }
+  .intro-name {
+    font: 700 clamp(1.6rem, 4vw, 2.1rem)/1.15 var(--serif); color: var(--text); letter-spacing: -.01em;
+    clip-path: inset(-20% 100% -30% 0); animation: reveal .7s var(--ease) 1.3s forwards;
+  }
+  .intro-sub { font: 500 .7rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--acc-hi); opacity: 0; animation: riseIn .5s var(--ease) 1.7s forwards; }
+  .intro.leaving .intro-bg { opacity: 0; }
+  .intro.leaving .intro-draw, .intro.leaving .intro-text { opacity: 0; }
+  .intro.leaving .intro-mono { animation: none; transition: transform .6s var(--ease), opacity .2s ease .5s; }
+  @keyframes clX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes clY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes ringDraw { to { stroke-dashoffset: 0; } }
+  @keyframes monoIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+  @keyframes reveal { to { clip-path: inset(-20% 0 -30% 0); } }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @media (max-width: 900px) { .intro-stage { width: 180px; height: 180px; } }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
   }
 </style>
 </head>
 <body>
+
+<!-- INTRO: centre lines, a circle drawn like a compass stroke, then the monogram flies to the sidebar -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-bg"></div>
+  <div class="intro-inner">
+    <div class="intro-stage">
+      <svg class="intro-draw" viewBox="0 0 220 220">
+        <path class="cl cl-h" d="M6 110H214"/>
+        <path class="cl cl-v" d="M110 6V214"/>
+        <circle class="ring" cx="110" cy="110" r="76"/>
+        <path class="tick" d="M110 26v8M110 186v8M26 110h8M186 110h8"/>
+      </svg>
+      <div class="intro-mono" id="introMono">AD</div>
+    </div>
+    <div class="intro-text">
+      <span class="intro-name">Adittya Das</span>
+      <span class="intro-sub">Mechanical Engineering · BUET</span>
+    </div>
+  </div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -1506,6 +1576,42 @@
   });
   bgToggle.addEventListener('change', () => setBackground(bgToggle.checked));
   syncDisplayUI();
+
+  // ─── INTRO: plays for ~3 s, then the monogram flies to its place in the sidebar ──
+  (function intro() {
+    const el = document.getElementById('intro');
+    if (!root.classList.contains('intro-on')) { el.remove(); return; }
+    const mono = document.getElementById('introMono');
+    let leaving = false;
+
+    function leave() {
+      if (leaving) return;
+      leaving = true;
+      const target = document.querySelector(matchMedia('(max-width: 900px)').matches ? '.topbar .mono' : '.sidebar .mono');
+      el.classList.add('leaving');
+      if (target) {
+        const a = mono.getBoundingClientRect(), b = target.getBoundingClientRect();
+        const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+        const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+        mono.style.transform = `translate(${dx}px, ${dy}px) scale(${b.width / a.width})`;
+        mono.style.opacity = '0';
+      }
+      // let the page rise in as the cover fades
+      const page = document.getElementById(`page-${current}`);
+      page.style.animation = 'none'; void page.offsetHeight; page.style.animation = '';
+      setTimeout(() => {
+        el.remove();
+        root.classList.remove('intro-on');
+        try { sessionStorage.setItem('pf-intro', '1'); } catch (e) {}
+      }, 620);
+    }
+
+    // start leaving 0.2 s after the last line has faded in (about 2.4 s), finishing at about 3 s
+    el.querySelector('.intro-sub').addEventListener('animationend', () => setTimeout(leave, 200));
+    setTimeout(leave, 3200);                         // in case the animation event never fires
+    el.addEventListener('click', leave);             // click or tap to skip
+    document.addEventListener('keydown', leave, { once: true });
+  })();
 </script>
 </body>
 </html>
