@@ -701,7 +701,7 @@
         <div class="actions">
           <a class="btn btn-primary" href="#projects" data-go="projects">View projects <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost" href="#contact" data-go="contact">Get in touch</a>
-          <a class="btn btn-ghost" href="cv.pdf" id="cvBtn" download hidden>Download CV</a>
+          <a class="btn btn-ghost" href="cv.pdf" id="cvBtn" download="Adittya-Das-CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV</a>
         </div>
       </div>
       <figure class="portrait"><img decoding="async" src="pp.jpg" alt="Adittya Das" width="957" height="960" fetchpriority="high"></figure>
@@ -740,7 +740,7 @@
         <p class="label">Education</p>
         <ol class="edu">
           <li class="now">
-            <span class="meta">In progress</span>
+            <span class="meta">In progress · CGPA 3.72 up to Level 2, Term 2</span>
             <h3>Bangladesh University of Engineering and Technology</h3>
             <p>B.Sc. in Mechanical Engineering · Dhaka</p>
           </li>
@@ -777,7 +777,7 @@
           <div class="missing">Photo coming soon</div>
         </div>
         <div class="proj-body">
-          <p class="meta">2026 · Completed</p>
+          <p class="meta">2026 · Level 3, Term 2</p>
           <h3>ACES — Autonomous Crop Evaluation Scout</h3>
           <p class="desc">An autonomous rover that patrols crop fields, photographs plants, identifies likely diseases with a trained image-classification model, and sends the diagnosis and the plant's location to the farmer's phone.</p>
           <div class="tags"><span class="tag">Machine learning</span><span class="tag">Computer vision</span><span class="tag">Autonomous navigation</span><span class="tag">GPS</span></div>
@@ -832,7 +832,7 @@
 
     <div class="pd-hero">
       <div>
-        <p class="meta">2026 · Completed</p>
+        <p class="meta">2026 · Level 3, Term 2</p>
         <h1 class="pd-title">ACES</h1>
         <p class="pd-sub">Autonomous Crop Evaluation Scout</p>
         <p class="pd-desc">ACES is a ground rover that takes crop inspection off the farmer's hands. It drives through a field on its own and photographs plants as it goes. When a plant looks unhealthy, the image is run through a trained machine-learning model to identify the probable disease. The rover then sends the disease name and the plant's exact location to a phone, so the farmer knows <strong>what is wrong and exactly where</strong> without walking the whole field.</p>
@@ -843,7 +843,7 @@
       <dl class="card meta-card">
         <div class="meta-row"><dt>Type</dt><dd>Autonomous robotics · Agri-tech</dd></div>
         <div class="meta-row"><dt>Year</dt><dd>2026</dd></div>
-        <div class="meta-row"><dt>Status</dt><dd><span class="badge">Completed</span></dd></div>
+        <div class="meta-row"><dt>Term</dt><dd>Level 3, Term 2</dd></div>
         <div class="meta-row"><dt>Built with</dt><dd>ML model · Camera · GPS · Microcontroller</dd></div>
         <div class="meta-row"><dt>Code</dt><dd><a href="https://github.com/FURY-00/ACES---Autonomous-Crop-Evaluation-Scout" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
       </dl>
@@ -1095,7 +1095,7 @@
         <div class="skill-row"><div><span class="skill-name">pandas · Matplotlib · Seaborn</span><span class="skill-desc">Data analysis and visualisation</span></div><span class="lvl">Learning</span></div>
         <div class="skill-row"><div><span class="skill-name">CoolProp</span><span class="skill-desc">Thermophysical property calculations</span></div><span class="lvl">Learning</span></div>
         <div class="skill-row"><div><span class="skill-name">C</span><span class="skill-desc">Programming fundamentals, problem solving</span></div><span class="lvl">Familiar</span></div>
-        <div class="skill-row"><div><span class="skill-name">HTML and CSS</span><span class="skill-desc">Web pages and layouts</span></div><span class="lvl">Learning</span></div>
+        <div class="skill-row"><div><span class="skill-name">HTML</span><span class="skill-desc">Web pages</span></div><span class="lvl">Learning</span></div>
       </div>
       <div class="card skill-card">
         <h3>Hands-on, from projects</h3>
@@ -1175,6 +1175,11 @@
       <a class="card contact-card" href="https://wa.me/8801992977827" target="_blank" rel="noopener">
         <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4a8.5 8.5 0 1 1 3.1 3l-4.4 1z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2L9 8.5z" stroke-width="1.2"/></svg></span>
         <span><span class="c-label">WhatsApp</span><span class="c-val">+880 1992 977827</span></span>
+        <svg class="c-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a class="card contact-card" href="cv.pdf" download="Adittya-Das-CV.pdf" style="grid-column: 1 / -1">
+        <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+        <span><span class="c-label">CV</span><span class="c-val">Download my CV (PDF, one page)</span></span>
         <svg class="c-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
     </div>
@@ -1334,10 +1339,6 @@
     if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) fail();
   });
 
-  // ─── CV BUTTON: appears once cv.pdf is uploaded next to index.html ──
-  if (location.protocol.startsWith('http')) {
-    fetch('cv.pdf', { method: 'HEAD' }).then(r => { if (r.ok) document.getElementById('cvBtn').hidden = false; }).catch(() => {});
-  }
 
   // ─── MESSAGE FORM (opens the visitor's email app or WhatsApp) ──
   const form = document.getElementById('msgForm');
