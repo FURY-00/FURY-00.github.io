@@ -1601,6 +1601,21 @@
       }
     }
 
+    // Shrink in halving steps. Each step averages 2×2 pixels, so the small avatar stays smooth in every
+    // browser; a single 10× shrink makes some browsers skip pixels and the portrait turns speckled.
+    function shrink(src, w, h) {
+      let cur = src;
+      while (cur.width / 2 >= w && cur.height / 2 >= h) {
+        const t = document.createElement('canvas');
+        t.width = Math.round(cur.width / 2); t.height = Math.round(cur.height / 2);
+        const tc = t.getContext('2d');
+        tc.imageSmoothingEnabled = true; tc.imageSmoothingQuality = 'high';
+        tc.drawImage(cur, 0, 0, t.width, t.height);
+        cur = t;
+      }
+      return cur;
+    }
+
     function drawAvatars() {
       const dpr = Math.min(window.devicePixelRatio || 1, 3);
       document.querySelectorAll('canvas.ascii-av').forEach(cv => {
@@ -1609,7 +1624,7 @@
         const c = cv.getContext('2d');
         c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
         c.clearRect(0, 0, cv.width, cv.height);
-        c.drawImage(master, 0, 0, MW, MH, 0, 0, cv.width, cv.height);
+        c.drawImage(shrink(master, cv.width, cv.height), 0, 0, cv.width, cv.height);
       });
     }
 
