@@ -143,17 +143,24 @@
     border-right: 1px solid var(--line);
     transition: width .32s var(--ease);
   }
-  .brand { display: flex; align-items: center; text-decoration: none; padding: 28px 0 0 14px; margin-bottom: 40px; }
+  .brand { display: flex; align-items: center; text-decoration: none; padding: 22px 0 0 12px; margin-bottom: 30px; }
   .mono {
-    flex: none; width: 40px; height: 40px; border-radius: 50%;
-    display: grid; place-items: center;
-    background: var(--acc); color: var(--on-acc);
-    font: 600 15px/1 var(--serif); letter-spacing: .02em;
-    box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--acc-line);
+    flex: none; width: 60px; height: 77px; border-radius: 8px; overflow: hidden;
+    background: var(--bg); outline: 1px solid var(--acc-line); outline-offset: 2px;
+    transition: width .32s var(--ease), height .32s var(--ease), border-radius .32s var(--ease);
   }
-  .brand-text { margin-left: 16px; white-space: nowrap; transition: opacity .2s; }
+  .mono canvas { display: block; width: 100%; height: 100%; }
+  .ascii-peek {
+    position: fixed; z-index: 45; padding: 12px; width: 234px;
+    background: var(--pop-bg); border: 1px solid var(--line-2); border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(0,0,0,.3); pointer-events: none;
+    animation: popIn .16s var(--ease);
+  }
+  .ascii-peek canvas { display: block; width: 210px; height: 270px; border-radius: 8px; background: var(--bg); }
+  .ascii-peek span { display: block; margin-top: 10px; font: 500 .64rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+  .brand-text { display: flex; flex-direction: column; justify-content: center; min-height: 77px; margin-left: 16px; white-space: nowrap; transition: opacity .2s; }
   .brand-name { display: block; font: 700 1.3rem/1.1 var(--serif); color: var(--text); letter-spacing: -.005em; }
-  .brand-sub { display: block; margin-top: 6px; font: 500 .66rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+  .brand-sub { display: block; margin-top: 7px; font: 500 .66rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
 
   .side-nav { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
   .side-nav ol { list-style: none; position: relative; }
@@ -190,6 +197,7 @@
   /* collapsed rail (PC and tablet only) */
   @media (min-width: 901px) {
     html.side-collapsed { --side-w: var(--rail); }
+    html.side-collapsed .sidebar .mono { width: 44px; height: 57px; border-radius: 6px; }
     html.side-collapsed .brand-text,
     html.side-collapsed .side-nav .l,
     html.side-collapsed .side-hint,
@@ -481,7 +489,8 @@
       -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     }
     .topbar .brand { padding: 0; margin: 0; }
-    .topbar .mono { width: 34px; height: 34px; font-size: 13px; box-shadow: none; }
+    .topbar .mono { width: 34px; height: 44px; border-radius: 5px; outline-offset: 1px; }
+    .topbar .brand-text { min-height: 0; }
     .topbar .brand-text { margin-left: 12px; }
     .topbar .brand-name { font-size: 1.1rem; }
     .top-actions { display: flex; align-items: center; gap: 8px; }
@@ -490,7 +499,7 @@
     .menu-btn svg { width: 16px; height: 16px; }
     .display-btn.corner { display: none; }
     .display-pop { top: calc(var(--top-h) + var(--safe-t) + 8px); right: 12px; width: min(280px, calc(100vw - 24px)); }
-    .sidebar { width: min(300px, 84vw); padding-top: var(--safe-t); padding-bottom: var(--safe-b); transform: translateX(-100%); transition: transform .3s var(--ease); }
+    .sidebar { width: min(300px, 84vw); background: var(--pop-bg); padding-top: var(--safe-t); padding-bottom: var(--safe-b); transform: translateX(-100%); transition: transform .3s var(--ease); }
     body.menu-open .sidebar { transform: none; box-shadow: 12px 0 40px rgba(0,0,0,.35); }
     .scrim { display: block; position: fixed; inset: 0; z-index: 28; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .3s; }
     body.menu-open .scrim { opacity: 1; pointer-events: auto; }
@@ -612,7 +621,7 @@
 <!-- MOBILE TOP BAR -->
 <header class="topbar">
   <a class="brand" href="#home" data-go="home">
-    <span class="mono" aria-hidden="true">AD</span>
+    <span class="mono" aria-hidden="true"><canvas class="ascii-av" data-w="34" data-h="44"></canvas></span>
     <span class="brand-text"><span class="brand-name">Adittya Das</span></span>
   </a>
   <div class="top-actions">
@@ -626,6 +635,7 @@
 
 <!-- DISPLAY OPTIONS (small palette icon, top right) -->
 <button class="display-btn corner" data-display aria-controls="displayPop" aria-expanded="false" aria-label="Display options" title="Display options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg></button>
+<div class="ascii-peek" id="asciiPeek" aria-hidden="true" hidden><canvas></canvas><span>ASCII portrait</span></div>
 <div class="display-pop" id="displayPop" role="dialog" aria-label="Display options" hidden>
   <div class="dp-group">
     <p class="dp-label">Colour <b id="skinName">Bottle green</b></p>
@@ -651,7 +661,7 @@
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
   <a class="brand" href="#home" data-go="home" aria-label="Adittya Das, home">
-    <span class="mono" aria-hidden="true">AD</span>
+    <span class="mono" aria-hidden="true"><canvas class="ascii-av" data-w="60" data-h="77"></canvas></span>
     <span class="brand-text">
       <span class="brand-name">Adittya Das</span>
       <span class="brand-sub">Mech. Engg. · BUET</span>
@@ -1556,6 +1566,92 @@
     };
   })();
 
+  // ─── ASCII PORTRAIT: drawn in the current colour in the avatar circles ──
+  // Hovering the sidebar avatar (PC) shows a larger copy that decodes line by line.
+  const asciiArt = (function () {
+    const ART = ["", "", "", "", "                        ~:;;:::;;;;::\":::_~", "                     ;!:-,,,,,,,,~:!;:~,,,,~:;:", "                   !;~:~~--~~~~~~-~_;__^-,,,,,,:;~", "                 !!~~-~:;:;!!;;!;_~,,,,,~~,,,,,,-~/", "               ;+:,---,,,,,-__~~;:~^----~-,----,--~\\", "              _;_:~~--~~:!;~,-_\":~_;;;;;/\\!!;:--!\\_;!:", "              +^\\-:~,,~-_-_^;;\\)lll%tv]lLlclc|+\\;_,.,,;;", "             :/\"+~,..,_!\\\\+)cv%J]C%tofJtLlclllc?<\\_..,-~!", "            \\\",_:,..,+!*ll)l}]lcl]zJzzcccrcc(ccclv\\.,,-~_!", "            \\<_+~,.~~ctL]?))?<=|?l(tvc)cc|()<)clLtl;-_~~,:~", "        ;::;:-_\"~_)_=vjvLxlclll]vJfv%clccllllvlcl%j%_,__~_!", "       \"r-,--~:+r=,|ClwaclLlYvzvjt%IYI}lr|\\:_~__\\+co[~_-;~!,", "     ~<!;|:~~-.,.--wvuL\\;\\/\\:_~/lctlvLnt};_:rc{k$tccw\\~\"~;__", "     ;;:_--_--,-;-^I%cvwUwvlc/^\\qYYtlnt+/-;_*_|cY8YLtJ,\"~:\\-", "      -!;!;:;;~!-,;[lj$w;!c^::r!+;<rl)_::\\c:_\\tl+=clvY,:~_c~", "            ~\\,,__:nl[c+|twl+;;!;+cvv<+!/\\!;;*(r/<)ltY_\\J$n\\", "             !)/:~_$ccr)cr+\\r<)?\\lvjwL+\\+?c(r(c)cltllw_)Yn\\;", "             ;oatk:occxtl[}uYjtYau$$a$YhX%r[}{vCvlvtl];-J}/!", "             ;_zw|\\*)vl}ouYo*\\wuzjaQQXv(l?c;*l%YwwClt;:!*c+", "             :;cc<l~clz{a$Lr+jv/~~/r+-,.~!crcrlo$Zt]t,+%<\\:", "              \"\\c+],+|tjjl*l__+lcc+tll<=}rc,-+t{$olt)-!**/", "               ~/roc-+jji=c!.~clxvJjf%JawYv\"~\\jn$JcY~:)J\\,", "                 :;l\\:cljtlr!cC8kaouwuY$$wxc+lIka{j!.,_<~", "                    _+;+lvvl<|lobZwaoYuaIzl|fJoCz*!.-~;^", "                      /\";+c(lJiLclj}%cv?cYcYvlj?;<Y._^;", "                       /\\:::^\\<cctCcil=vv+++:/++oYo+/,", "                       !=+:_~~-_+/\\;!_+!\\~~_!=ttlll=_", "                      ,<cr+/\\r\\;:__\"~\";;!;*(llflYul+~", "                      /clltYv))lcc+\\\\=|<)lclotvh$ao-\\,", "                    _!,|jzt}%n{l]lc;\"\";ctYoY{fak$aw.,\\", "                  ^;_,.;w%ojYawYoawwwwXkaaa$nwak$aC-.,!~", "               ~;;~-~-.:cwwYYwaYnYYYw$$aw$$$Yakhkkc:~.-:;-", "           -:;:~-~~~_,~_:!towwaYnonYwYaaa$$jwa$Zbz;!:,~__:!-", "      __:::-,,--~~__:,_,:;!/\\*=*ctIojnakXaJjIufc++\\\\_~~\"::_\";:~", "~\"::\"~-----,---~~__\";,\"-.;!;;!+*;\"^__:;;;!\\\\;\\+*r+/*,~~:::^_~~-_::_,", ",,,----,-,-~,~_~~_~_:-_~-.;\\::!=+;:^:::\";\\+\\\\\\=<*\\+:_.~:\":^_^~~~--,~\":", ",---,,,-,,,,--,_-~__\"~\"-~,.\\+::+)+;:_^:;!+/;+|c<+\\*.~,::::\"\"__~~~~--~-", "-,-,-,------~-~~___::__-~,~.<L;/ccc|+\\++*=;!lvl(|}~,:,;:::::___:~~~~~~", "---------~-~--~~__^:::--_,.\",=acvollcc)r?+)zjoo%v}.~~,;\"::::;^--~___~~", "-~,------~~-~~~~_\"\":;;.,,,-,-,_lk8onYatlojYuoojjw+-~~~;::;::~~_\"^_~~~~", "~--------~-~~-~~__\":;!.-,---,.,,,:vkaaoYjY$aYYw%+--~_::::;::^::___~~~_"];
+    const COLS = 70, ROWS = ART.length;           // 7:9 passport frame; each cell is twice as tall as wide
+    const MW = 700, MH = 900;                     // master drawing size
+    const NOISE = ".:-=+*!?/|()[]{}<>xzcvunrjtfLJYCUXZ0OQmwqpdbkhao#%&@$";
+    const master = document.createElement('canvas');
+    const due = Float32Array.from({ length: COLS * ROWS }, (_, k) => (Math.floor(k / COLS) / ROWS) * 0.55 + Math.random() * 0.45);
+    let color = '#2e9e74', anim = 0;
+
+    function paint(ctx, PW, PH, t, weight = 0) {
+      const cw = PW / COLS, ch = PH / ROWS;
+      ctx.clearRect(0, 0, PW, PH);
+      ctx.font = `500 ${cw / 0.6}px "IBM Plex Mono", ui-monospace, monospace`;
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = cw * weight;
+      for (let r = 0; r < ROWS; r++) {
+        const line = ART[r];
+        for (let c = 0; c < line.length; c++) {
+          const g = line[c];
+          if (g === ' ') continue;
+          if (t < 1 && t < due[r * COLS + c]) {
+            if (t < due[r * COLS + c] - 0.25) continue;            // not reached yet
+            ctx.globalAlpha = 0.45;
+            ctx.fillText(NOISE[(Math.random() * NOISE.length) | 0], c * cw, r * ch + ch / 2);
+            ctx.globalAlpha = 1;
+          } else {
+            ctx.fillText(g, c * cw, r * ch + ch / 2);
+            if (weight) ctx.strokeText(g, c * cw, r * ch + ch / 2);   // thicker strokes read better when small
+          }
+        }
+      }
+    }
+
+    function drawAvatars() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      document.querySelectorAll('canvas.ascii-av').forEach(cv => {
+        const w = +cv.dataset.w, h = +cv.dataset.h;
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        const c = cv.getContext('2d');
+        c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+        c.clearRect(0, 0, cv.width, cv.height);
+        c.drawImage(master, 0, 0, MW, MH, 0, 0, cv.width, cv.height);
+      });
+    }
+
+    function recolor() {
+      color = (getComputedStyle(root).getPropertyValue('--acc-hi') || '#2e9e74').trim();
+      master.width = MW; master.height = MH;
+      paint(master.getContext('2d'), MW, MH, 1, 0.16);
+      drawAvatars();
+    }
+
+    // larger preview on hover (mouse only)
+    const peek = document.getElementById('asciiPeek');
+    const pcv = peek.querySelector('canvas');
+    const anchor = document.querySelector('.sidebar .mono');
+    function show() {
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const r = anchor.getBoundingClientRect();
+      peek.style.left = `${r.left}px`; peek.style.top = `${r.bottom + 14}px`;
+      peek.hidden = false;
+      const PW = 210, PH = 270, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      pcv.width = PW * dpr; pcv.height = PH * dpr;
+      const c = pcv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cancelAnimationFrame(anim);
+      if (reduceMotion) { paint(c, PW, PH, 1, 0.05); return; }
+      const t0 = performance.now();
+      (function step(now) {
+        const t = Math.min(1, (now - t0) / 750);
+        paint(c, PW, PH, t, 0.05);
+        if (t < 1) anim = requestAnimationFrame(step);
+      })(t0);
+    }
+    function hide() { cancelAnimationFrame(anim); peek.hidden = true; }
+    anchor.addEventListener('mouseenter', show);
+    anchor.addEventListener('mouseleave', hide);
+
+    let rt = 0;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawAvatars, 150); });
+    recolor();
+    if (document.fonts) document.fonts.ready.then(recolor);
+    return { recolor };
+  })();
+
   // ─── DISPLAY MENU: colour, light/dark, 3D background ──
   const SKINS = { bottle: 'Bottle green', moss: 'Moss', petrol: 'Petrol', graphite: 'Graphite' };
   const pop = document.getElementById('displayPop');
@@ -1576,12 +1672,12 @@
   function setSkin(skin) {
     if (skin === 'bottle') delete root.dataset.skin; else root.dataset.skin = skin;
     store.set('pf-skin', skin);
-    syncDisplayUI(); field.recolor();
+    syncDisplayUI(); field.recolor(); asciiArt.recolor();
   }
   function setMode(mode) {
     if (mode === 'light') root.dataset.mode = 'light'; else delete root.dataset.mode;
     store.set('pf-mode', mode);
-    syncDisplayUI(); field.recolor();
+    syncDisplayUI(); field.recolor(); asciiArt.recolor();
   }
   function setBackground(on) {
     if (on) delete root.dataset.bg; else root.dataset.bg = 'off';
